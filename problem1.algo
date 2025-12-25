@@ -1,0 +1,43 @@
+ALGORITHM problem_1
+VAR
+    set1, set2: ARRAY_OF INTEGER;
+    i, j, sum, n, m : INTEGER;
+BEGIN
+    sum:= 0;
+
+    // set 1 size
+    REPEAT
+        Write("Enter the size of the first array")
+        Read(n)
+
+        Write("Enter the size of the seconde array")
+        Read(m)
+    UNTIL ( n > 0 AND m > 0 )
+
+    // remplissage des array
+    FOR i FROM 0 TO n-1 STEP step  DO
+        Write("Enter the element")
+        Read( set1[i] )
+    END_FOR
+
+    FOR j FROM 0 TO m-1 STEP step  DO
+        Write("Enter the element")
+        Read( set2[j] )
+    END_FOR
+
+    // compare set1 with set2
+    FOR i FROM 0 TO n-1 STEP step  DO
+        IF ( set1[i] NOT IN set2 ) THEN
+            sum:= sum + set1[i]
+        END_IF
+    END_FOR
+
+    // compare set2 with set1
+    FOR j FROM 0 TO m-1 STEP step  DO
+        IF ( set2[j] NOT IN set1 ) THEN
+            sum:= sum + set2[j]
+        END_IF
+    END_FOR
+
+    Write("The sum of all distinct elements is " + sum)
+END

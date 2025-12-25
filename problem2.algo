@@ -1,0 +1,100 @@
+PROCEDURE dot_product(set1, set2: ARRAY_OF FLOAT, dot: FLOAT, n : INTEGER)
+VAR
+    i : INTEGER;
+BEGIN
+    FOR i FROM 0 TO n-1 STEP step  DO
+        dot := dot + set1[i] * set2[i]
+    END_FOR
+END
+
+
+PROCEDURE fill_in(set: ARRAY_OF INTEGER, s: INTEGER)
+VAR
+    i: INTEGER:= 0;
+BEGIN
+    FOR i FROM 0 TO s-1 STEP step  DO
+        Write("Enter your element")
+        Read( set[i] )
+    END_FOR
+END
+
+
+ALGORITHM Orthogonal_procedure
+VAR
+    set1, set2 : ARRAY_OF FLOAT;
+    dot: FLOAT;
+    n,m: INTEGER;
+BEGIN
+    REPEAT
+        Write("enter the size of the first array")
+        Read(n)
+        Write("enter the size of the seconde array")
+        Read(m)
+    UNTIL ( n===m AND n > 0 )
+
+    fill_in(set1, n)
+
+    fill_in(set2, m)
+
+    dot_product(set1, set2, dot, n)
+
+    IF (dot === 0) THEN
+        Write("The two vectors are orthogonal")
+    ELSE
+        Write("The two vectors are not orthogonal")
+    END_IF
+END
+
+
+// *************************  dot product using function ******************************
+
+
+
+FUNCTION dot_product(set1, set2: ARRAY_OF FLOAT, n : INTEGER) : FLOAT
+VAR
+    i : INTEGER;
+    dot: FLOAT;
+BEGIN
+    FOR i FROM 0 TO n-1 STEP step  DO
+        dot := dot + set1[i] * set2[i]
+    END_FOR
+    RETURN dot
+END
+
+
+PROCEDURE fill_in(set: ARRAY_OF INTEGER, s: INTEGER)
+VAR
+    i: INTEGER:= 0;
+BEGIN
+    FOR i FROM 0 TO s-1 STEP step  DO
+        Write("Enter your element")
+        Read( set[i] )
+    END_FOR
+END
+
+
+ALGORITHM Orthogonal_procedure
+VAR
+    set1, set2 : ARRAY_OF FLOAT;
+    dot: FLOAT;
+    n,m: INTEGER;
+BEGIN
+    REPEAT
+        Write("enter the size of the first array")
+        Read(n)
+        Write("enter the size of the seconde array")
+        Read(m)
+    UNTIL ( n===m AND n > 0 )
+
+    fill_in(set1, n)
+
+    fill_in(set2, m)
+
+    dot := dot_product(set1, set2, n)
+
+    IF (dot === 0) THEN
+        Write("The two vectors are orthogonal")
+    ELSE
+        Write("The two vectors are not orthogonal")
+    END_IF
+END
